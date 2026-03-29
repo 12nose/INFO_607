@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto Integrado - Derecho Informático</title>
+    <style>
+        /* --- ESTILOS UNIFICADOS (Respetando tus originales) --- */
+        :root {
+            --primary: #2c3e50;
+            --secondary: #34495e;
+            --accent: #3498db;
+            --bg: #f4f7f6;
+            --text: #333;
+            --white: #ffffff;
+            --btn-back: #e74c3c;
+            --ae111-bg: #f4f7f6; /* Fondo original AE 1.1.1 */
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: var(--bg);
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        /* --- NAVEGACIÓN GLOBAL --- */
+        nav#main-nav {
+            background-color: #333;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 10px 0;
+            position: sticky;
+            top: 0;
+            z-index: 2000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        nav#main-nav a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            margin: 5px;
+            cursor: pointer;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        nav#main-nav a:hover, nav#main-nav a.active {
+            background-color: #555;
+            color: #007BFF;
+        }
+
+        /* --- CONTROL DE PÁGINAS --- */
+        .page-section { display: none; padding: 20px; }
+        .page-section.active { display: block; }
+        
+        /* Contenedor universal para contenido A, B, C y Actividad */
+        .content-container { max-width: 900px; margin: 0 auto; padding-bottom: 100px; }
+
+        /* Estilos compartidos de cabeceras y secciones */
+        header.original-header {
+            background-color: var(--primary);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        section.original-section {
+            background: white;
+            padding: 25px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        h2 { color: #2980b9; border-bottom: 2px solid #2980b9; padding-bottom: 10px; }
+        h3 { color: var(--secondary); margin-top: 1.5rem; }
+
+        img.original-img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 8px;
+            display: block;
+            margin: 20px 0;
+            background-color: #ddd;
+        }
+
+        /* Estilos específicos de Listas (Contenido A y C) */
+        ul.original-ul { list-style-type: none; padding: 0; }
+        ul.original-ul li {
+            margin-bottom: 15px;
+            padding-left: 20px;
+            border-left: 4px solid #3498db;
+        }
+        ul.original-ul li strong { color: #2c3e50; display: block; }
+
+        /* Estilos específicos de Tablas (Contenido B y Actividad 1) */
+        table.original-table { width: 100%; border-collapse: collapse; margin: 1rem 0; background: white; }
+        table.original-table, table.original-table th, table.original-table td { border: 1px solid #ddd; }
+        table.original-table th, table.original-table td { padding: 12px; text-align: left; vertical-align: top; }
+        table.original-table th { background-color: var(--primary); color: white; }
+
+        /* Estilos específicos de Contenido B (Highlight y Nav interna) */
+        .highlight-box { background: #eef7fd; border-left: 5px solid var(--accent); padding: 1rem; margin: 1rem 0; }
+        .nav-interna { background: var(--secondary); padding: 0.7rem; text-align: center; position: sticky; top: 60px; z-index: 1000; border-radius: 5px; margin-bottom: 20px; }
+        .nav-interna a { color: white; text-decoration: none; margin: 0 10px; font-weight: bold; font-size: 0.9rem; }
+        .badge { display: inline-block; background: var(--accent); color: white; padding: 2px 8px; border-radius: 4px; font-size: 0.8rem; margin-bottom: 10px; }
+
+        /* Estilos específicos de Contenido C (Penalty Box y Highlight C) */
+        .penalty-box { background-color: #fff5f5; border-left: 5px solid #e74c3c; padding: 15px; margin: 15px 0; font-size: 0.95em; }
+        .highlight-c { font-weight: bold; color: var(--primary); display: block; margin-bottom: 10px; font-size: 1.1em; }
+
+        /* Estilos específicos de Actividad 1 (Grid y Ámbitos) */
+        .grid-delitos { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; margin-top: 20px; }
+        .card-delito { background: #fdfefe; border: 1px solid #e5e8e8; padding: 15px; border-radius: 5px; border-top: 4px solid #d4ac0d; }
+        .ambito-box { margin-bottom: 20px; padding: 15px; background: #f9f9f9; border-radius: 5px; border-left: 4px solid #3498db; }
+        header.act1-header { background: #1a5276; color: white; padding: 30px; border-radius: 10px; text-align: center; margin-bottom: 30px; }
+        h2.act1-h2 { color: #1a5276; border-left: 5px solid #d4ac0d; padding-left: 15px; margin-top: 30px; border-bottom: none; }
+        h3.act1-h3 { color: #2980b9; margin-bottom: 10px; margin-top: 0; }
+
+        /* Botones de Navegación Vertical AE 1.1.1 */
+        .btn-vertical {
+            width: 300px;
+            padding: 15px;
+            text-align: center;
+            background-color: #007BFF;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            display: block;
+            margin: 10px auto;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .btn-vertical:hover { background-color: #0056b3; transform: translateY(-3px); }
+
+        /* Botón Rojo Volver Original */
+        .btn-volver {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #ff0000;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            z-index: 3000;
+            border: 2px solid #fff;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-volver:hover { background-color: #c0392b; transform: scale(1.05); }
+
+        /* Integrantes */
+        .integrante-item { background: white; margin: 10px auto; padding: 15px; border-radius: 8px; border-left: 5px solid #007BFF; box-shadow: 0 2px 4px rgba(0,0,0,0.05); font-weight: bold; color: #444; list-style: none; max-width: 400px; text-align: left; }
+
+        footer { text-align: center; padding: 2rem; color: #777; font-size: 0.9rem; background: #fff; margin-top: 20px; border-top: 1px solid #eee; }
+    </style>
+</head>
+<body>
+
+    <nav id="main-nav">
+        <a onclick="navTo('ae111')" id="nav-ae111" class="active">AE 1.1.1</a>
+        <a onclick="navTo('ae121')">AE_121</a>
+        <a onclick="navTo('ae211')">AE_211</a>
+        <a onclick="navTo('ae221')">AE_221</a>
+        <a onclick="navTo('integrantes')">Integrantes</a>
+    </nav>
+
+    <div id="ae111" class="page-section active" style="background-color: var(--ae111-bg); min-height: 80vh;">
+        <div class="content-container" style="text-align: center; padding-top: 40px;">
+            <header class="original-header" style="background-color: #2c3e50;">
+                <h1 style="margin:0; font-size: 2rem;">Aplicación de la normativa informativa (AE_111)</h1>
+            </header>
+            <div style="margin-top: 30px;">
+                <button onclick="navTo('ca')" class="btn-vertical">Contenido A</button>
+                <button onclick="navTo('cb')" class="btn-vertical">Contenido B</button>
+                <button onclick="navTo('cc')" class="btn-vertical">Contenido C</button>
+                <button onclick="navTo('act1')" class="btn-vertical">Actividad 1</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="ca" class="page-section">
+        <div class="content-container">
+            <header class="original-header">
+                <h1>Sistema de Derecho Informático</h1>
+            </header>
+            <section class="original-section">
+                <h2>Definición del sistema de derecho informático</h2>
+                <p>El sistema de derecho informático se refiere al conjunto de normas, principios y regulaciones que rigen el uso y la gestión de la información y las tecnologías de la información.</p>
+                <div class="img-box"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80" alt="Tecnología" class="original-img"></div>
+            </section>
+            <section class="original-section">
+                <h2>Componentes del sistema de derecho informático</h2>
+                <ul class="original-ul">
+                    <li><strong>Informática jurídica:</strong> Es la aplicación de las tecnologías de la información en el ámbito jurídico, que incluye el uso de sistemas informáticos para la gestión de información jurídica y la automatización de procesos legales.</li>
+                    <li><strong>Derecho informático:</strong> Es el conjunto de normas y regulaciones que se aplican a la informática y las tecnologías de la información, incluyendo aspectos como la protección de datos, la seguridad informática y los delitos informáticos.</li>
+                    <li><strong>Política informática:</strong> Se refiere a las estrategias y decisiones que toman los gobiernos y organizaciones para regular y gestionar el uso de las tecnologías de la información en un país o sector específico.</li>
+                    <li><strong>Legislación informática:</strong> Es el conjunto de leyes y regulaciones específicas que se han creado para abordar aspectos relacionados con la informática y las tecnologías de la información, como la protección de la privacidad y la seguridad en línea.</li>
+                </ul>
+                <div class="img-box"><img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=800&q=80" alt="Seguridad Digital" class="original-img"></div>
+            </section>
+            <section class="original-section">
+                <h2>Importancia del sistema de derecho informático</h2>
+                <p>El sistema de derecho informático es fundamental en la actualidad debido al creciente uso de las tecnologías de la información en todos los aspectos de la vida, incluyendo el comercio, la comunicación y la gestión de información personal y empresarial.</p>
+                <div class="img-box"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80" alt="Comercio y Datos" class="original-img"></div>
+            </section>
+            <button onclick="navTo('ae111')" class="btn-volver"><span>←</span> Volver al menú</button>
+        </div>
+    </div>
+
+    <div id="cb" class="page-section">
+        <div class="content-container">
+            <header class="original-header">
+                <h1>Investigación de Marco Legal Mexicano</h1>
+                <p>Derechos de Información, Privacidad y Tecnologías Digitales</p>
+            </header>
+            <nav class="nav-interna">
+                <a href="#art68">Artículos 6 y 8</a>
+                <a href="#art7">Artículo 7</a>
+                <a href="#art16">Artículo 16</a>
+                <a href="#penal">Código Penal</a>
+                <a href="#cripto">Criptografía y Firma</a>
+            </nav>
+            <section class="original-section" id="art68">
+                <h2>Artículos 6 y 8 de la Constitución Política Mexicana</h2>
+                <img src="https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&fit=crop&q=80&w=1000" alt="Justicia Mexicana" class="original-img" style="height:300px;">
+                <div class="highlight-box">
+                    <p>Garantizan el derecho fundamental a la información, la libre expresión y el derecho de petición. El Artículo 6 establece el acceso libre a información pública, plural y oportuna, mientras que el Artículo 8 regula el derecho de petición por escrito a las authorities.</p>
+                </div>
+                <h3>Artículo 6</h3>
+                <p>: El Artículo 6º de la Constitución Política de los Estados Unidos Mexicanos garantiza la libre manifestación de ideas, el acceso a la información pública, la libertad de expresión y el derecho de réplica. Es inviolable, prohíbe la censura previa y obliga al Estado a garantizar el acceso a información plural y oportuna.. .</p>
+                <h3>Artículo 8</h3>
+                <p>: El Artículo 8º de la Constitución Política de los Estados Unidos Mexicanos garantiza el derecho de petición, estableciendo que los funcionarios públicos deben respetar el ejercicio de este derecho siempre que se formule de manera pacífica y respetuosa. Toda petición escrita debe recibir un acuerdo escrito de la autoridad en breve término.. .</p>
+            </section>
+            <section class="original-section" id="#art7">
+                <h2>Artículo 7 de la Constitución Política</h2>
+                <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&q=80&w=1000" alt="Libertad de Prensa" class="original-img" style="height:300px;">
+                <p>El Artículo 7o. de la Constitución Política de los Estados Unidos Mexicanos establece la inviolabilidad de la libertad de difusión de opiniones, información e ideas a través de cualquier medio. Prohíbe la censura previa, las restricciones indirectas (como el control de papel o frecuencias) y el secuestro de los instrumentos de difusión.. .</p>
+                <div class="highlight-box">
+                    <p><strong>Libertad de Expresión:</strong> Protege la manifestación de ideas y difusión de información. Solo puede limitarse si se ataca la moral, la vida privada, derechos de terceros, se provoca un delito o se perturba el orden público.</p>
+                </div>
+            </section>
+            <section class="original-section" id="art16">
+                <h2>Artículo 16: Derecho a la Privacidad</h2>
+                <img src="https://images.unsplash.com/photo-1508423134147-addf71308178?auto=format&fit=crop&q=80&w=1000" alt="Privacidad y Protección" class="original-img" style="height:300px;">
+                <p>Establece que nadie puede ser molestado en su persona, familia, domicilio, papeles o posesiones sino mediante mandamiento escrito de autoridad competente. Protege la intimidad, la inviolabilidad del domicilio y la correspondencia, así como los datos personales.</p>
+            </section>
+            <section class="original-section" id="penal">
+                <h2>Artículos 285 y 576 del Código Penal</h2>
+                <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&q=80&w=1000" alt="Leyes y Códigos" class="original-img" style="height:300px;">
+                <h3>Artículo 285 (Allanamiento de Morada)</h3>
+                <p>Se castiga con un mes a dos años de prisión y multa de diez a cien pesos a quien, sin motivo justificado, orden de autoridad competente o permiso, se introduzca furtivamente, con engaño o violencia en un departamento, vivienda, aposento o dependencias de una casa habitada.</p>
+                <h3>Artículo 576</h3>
+                <p>El Código Penal Federal (Libro Segundo) llega hasta el Título Trigésimo y artículos de menor numeración. Para una búsqueda precisa, es necesario consultar el código penal local específico o el Código Nacional de Procedimientos Penales.</p>
+            </section>
+            <section class="original-section" id="cripto">
+                <h2>La Criptografía, Firma Electrónica y su Legislación</h2>
+                <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=1000" alt="Criptografía Digital" class="original-img" style="height:300px;">
+                <p>La criptografía es la práctica y el estudio de cifrar información para asegurarla contra el acceso no autorizado. Existen diversas leyes de criptografía en distintas naciones.</p>
+                <h3>La Firma Electrónica en México</h3>
+                <p>La firma electrónica es una herramienta tecnológica fundamental en México que permite autenticar la identidad de un firmante y garantizar la integridad de documentos digitales con la misma validez legal que una firma autógrafa. En el contexto mexicano, la más utilizada es la Firma Electrónica Avanzada (FEA), gestionada principalmente a través del Servicio de Administración Tributaria (SAT).. .</p>
+                <table class="original-table">
+                    <thead><tr><th>Aspecto</th><th>Detalles Legales y Técnicos</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>Validez Jurídica</strong></td><td>El Art. 7 de la LFEA otorga plena validez legal a los mensajes de datos firmados electrónicamente.</td></tr>
+                        <tr><td><strong>Criptografía Asimétrica</strong></td><td>Utiliza una Clave Privada (secreta para firmar) y una Clave Pública (para verificar la identidad). Si el documento se modifica, la firma se invalida.</td></tr>
+                        <tr><td><strong>Beneficios</strong></td><td>Seguridad, autenticidad, ahorro de tiempo/costos (hasta 90%) y accesibilidad 24/7.</td></tr>
+                    </tbody>
+                </table>
+                <h3>Certificados y Fundamentos Legales</h3>
+                <ul class="original-ul">
+                    <li><strong>Certificado Digital y Autoridades Certificadoras en México :</strong> El certificado digital es un documento electrónico que vincula una firma electrónica con una persona específica, validando su identidad (SAT Servicio de Administración Tributaria, Secretaría de Economía y Entidades Certificadoras).  .</li>
+                    <li><strong>LFEA:</strong> Regula el uso y emisión de la firma electrónica.</li>
+                    <li><strong>Código Fiscal (CFF):</strong> Establece la obligatoriedad de la e.Firma para el cumplimiento de obligaciones fiscales (Artículos 17-D a 17-K)..</li>
+                    <li><strong>Código de Comercio:</strong> Reconoce la validez de los mensajes de datos y las firmas electrónicas en actos mercantiles..</li>
+                    <li><strong>RMF 2026:</strong> Disposiciones vigentes que dictan las normas de operación para este año.</li>
+                </ul>
+            </section>
+            <button onclick="navTo('ae111')" class="btn-volver"><span>←</span> Volver al menú</button>
+        </div>
+    </div>
+
+    <div id="cc" class="page-section">
+        <div class="content-container">
+            <header class="original-header" style="background-color: var(--primary);">
+                <h1>C. SEÑALAMIENTO DE DELITOS Y FALTAS ADMINISTRATIVAS APLICABLES A LA INFORMACIÓN</h1>
+            </header>
+            <section class="original-section">
+                <h2>Código Penal Federal</h2>
+                <img src="https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?q=80&w=1000" alt="Legal Gavel" class="original-img">
+                <p>El Código Penal Federal es el conjunto de normas legales que establecen los delitos y las sanciones (penas o medidas de seguridad) aplicables en todo el territorio mexicano en materia federal. Mientras que cada estado tiene su propio código para delitos comunes (como un robo simple), el Federal se encarga de delitos que afectan a la Federación o que se cometen en áreas de jurisdicción federal.. .</p>
+                <h3>Delitos Informáticos (Hackeo)</h3>
+                <span class="highlight-c">Artículo 211 Bis 1: Acceso a Sistemas del Sector Privado</span>
+                <p>Enfocado en sistemas de particulares o empresas.</p>
+                <ul class="original-ul">
+                    <li><strong>Conducta:</strong> Entrar, modificar, destruir o provocar pérdida de información sin autorización.</li>
+                    <li><strong>Penas:</strong> 6 meses a 2 años de prisión y multa de 100 a 300 días UMA.</li>
+                    <li><strong>Agravante:</strong> Si la persona que accede a la información la utiliza en provecho propio o de un tercero, las penas se duplican..</li>
+                </ul>
+                <span class="highlight-c">Artículo 211 Bis 3: Acceso a Sistemas del Estado</span>
+                <p>Protección severa para instituciones públicas como Gobierno o Seguridad Pública.</p>
+                <ul class="original-ul">
+                    <li><strong>Conducta:</strong> Acceder, modificar, destruir o copiar información de equipos del Estado.</li>
+                    <li><strong>Penas:</strong> 1 a 4 años de prisión y multa de 200 a 600 días.</li>
+                    <li><strong>Agravante:</strong> : Al igual que en el caso anterior, si la información se usa para beneficio personal o de terceros, las penas aumentan al doble.</li>
+                </ul>
+            </section>
+            <section class="original-section">
+                <h2>Conceptos Fundamentales de Protección de Datos</h2>
+                <img src="https://images.unsplash.com/photo-1563986768494-4dee2763ff3f?q=80&w=1000" alt="Digital Privacy" class="original-img">
+                <ul class="original-ul">
+                    <li><strong>Datos Personales:</strong> :  Es cualquier información concerniente a una persona física identificada o identificable..</li>
+                    <li><strong>Datos Personales Sensibles:</strong> Son aquellos datos que afectan a la esfera más íntima de su titular, o cuya utilización indebida pueda dar origen a discriminación o conlleve un riesgo grave para este.(ej. salud, religión, preferencia sexual).</li>
+                    <li><strong>Archivo:</strong> Se refiere al conjunto organizado de datos personales que estén en posesión de particulares, independientemente de la forma o modalidad de su creación, tipo de soporte, procesamiento, almacenamiento y organización..</li>
+                    <li><strong>Registro:</strong> Es la acción de ingresar o almacenar datos en un soporte físico o electrónico. En términos legales, se entiende como la unidad mínima de información dentro de una base de datos que corresponde a un individuo específico..</li>
+                    <li><strong>Base o banco de Datos:</strong> Es el conjunto ordenado de datos personales referentes a personas físicas identificadas o identificables, los cuales pueden estar en un mismo lugar o repartidos en diferentes sitios, pero que están interconectados y organizados para su consulta o tratamiento.</li>
+                    <li><strong>Tratamiento de datos:</strong> Es el ciclo de vida completo del dato. Se define como la obtención, uso, divulgación o almacenamiento de datos personales, por cualquier medio. El uso abarca cualquier acción de acceso, manejo, aprovechamiento, transferencia o disposición de datos personales..</li>
+                </ul>
+            </section>
+            <section class="original-section">
+                <h2>Implicados en el Daño</h2>
+                <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?q=80&w=1000" alt="Corporate Responsibility" class="original-img">
+                <h3>1. Sujeto Activo (El Delincuente)</h3>
+                <p>Es la persona física que realiza la acción delictiva (acceder, copiar, modificar o destruir los datos). En el ámbito informático, este sujeto puede presentar distintas variantes:.</p>
+                <ul class="original-ul">
+                    <li><strong>Externos:</strong> : Personas ajenas a la organización (hackers o atacantes) que vulneran las medidas de seguridad..</li>
+                    <li><strong>Internos:</strong> : Empleados o ex-empleados que utilizan sus privilegios de acceso para causar un daño o robar información..</li>
+                    <li><strong>Agravante:</strong> : Si el sujeto activo es o fue servidor público en instituciones de seguridad o procuración de justicia, las penas aumentan significativamente (hasta en una mitad, según el artículo 211 Bis 4).</li>
+                </ul>
+                <h3>2. Sujeto Pasivo (La Víctima)</h3>
+                <ul class="original-ul">
+                    <li><strong>Privado (Físico o Moral):</strong> Es el titular del derecho tutelado que sufre el daño o la pérdida de la información. La ley distingue dos tipos de sujetos pasivos según el sistema afectado.</li>
+                    <li><strong>Público (El Estado):</strong> Instituciones donde se afecta la seguridad nacional o administración pública.</li>
+                </ul>
+            </section>
+            <section class="original-section">
+                <h2>Amenazas y Conductas Criminógenas</h2>
+                <img src="https://images.unsplash.com/photo-1614064641938-3bbee52942c7?q=80&w=1000" alt="Cyber Attack" class="original-img">
+                <ul class="original-ul">
+                    <li><strong>Robo de Datos:</strong> Obtención de información para fraude o espionaje.</li>
+                    <li><strong>Sustracción/Copiado:</strong> Duplicar información sensible sin consentimiento.</li>
+                    <li><strong>Modificación de datos:</strong> Alterar entradas o salidas para manipular resultados.</li>
+                    <li><strong>Daño Físico:</strong> Destruir componentes como discos duros o servidores.</li>
+                    <li><strong>Hacker's:</strong> Clasificados en Éticos (blancos), Maliciosos (negros) e Intermedios (grises).</li>
+                    <li><strong>Virus Informáticos:</strong> Programas maliciosos como Gusanos, Troyanos, Spyware y Ransomware.</li>
+                </ul>
+            </section>
+            <button onclick="navTo('ae111')" class="btn-volver"><span>←</span> Volver al menú</button>
+        </div>
+    </div>
+
+    <div id="act1" class="page-section">
+        <div class="content-container">
+            <header class="act1-header">
+                <h1>Unidad de Aprendizaje 1</h1>
+                <p>Distinción de la normatividad del derecho informático</p>
+            </header>
+            <section class="original-section">
+                <h2 class="act1-h2">1. Propósito y Proceso del Derecho Informático</h2>
+                <img src="https://images.unsplash.com/photo-1560179707-f14e90ef3623?q=80&w=1000" alt="Orden Digital" class="original-img">
+                <p><strong>¿Cuál es el propósito del derecho informático?</strong><br>
+                Es que haya orden y dar seguridad en todo lo que hacemos en el mundo digital. No se trata solo de castigar a los que roban contraseñas, sino de crear un marco legal que proteja nuestra información, nuestra privacidad y hasta nuestro dinero cuando compramos en línea.</p>
+                <p><strong>2. ¿Por qué piensas que el proceso de creación e inserción de leyes informáticas a la vida de una comunidad jurídica es largo y lento?</strong><br>
+                Yo creo que es lento por tres razones principales que me quedaron del video y de lo que hemos visto en clase. Los diputados o jueces no siempre son expertos en tecnología. Para cuando terminan de redactar una ley sobre un virus o un tipo de hackeo, ya salió una tecnología nueva o una forma de fraude diferente que la ley no cubre. El derecho normal funciona por países, pero el internet no tiene muros. Si alguien en China hackea a alguien en México, es un relajo legal decidir qué leyes se aplican o quién tiene la culpa. Ponerse de acuerdo entre países toma muchísimo tiempo. En un robo normal hay huellas o cámaras; en informática, la "evidencia digital" se puede borrar en un segundo o alterar bien fácil. Crear leyes que digan exactamente qué cuenta como prueba válida en un juicio es súper complicado y requiere que todo el sistema de justicia se actualice desde cero.:</p>
+            </section>
+            <section class="original-section">
+                <h2 class="act1-h2">2. Revolución de las TIC en la Sociedad</h2>
+                <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1000" alt="Revolución" class="original-img">
+                <div class="ambito-box">
+                    <h3 class="act1-h3">El Ámbito Científico</h3>
+                    <p>Hoy la revolution es total gracias al procesamiento masivo:</p>
+                    <ul class="original-ul">
+                        <li><strong>Big Data y Simulación:</strong> supercomputadoras para simular el clima global o la formación de galaxias.</li>
+                        <li><strong>Ciencia Colaborativa:</strong> análisis en tiempo real de datos captados por un telescopio en otro continente.</li>
+                        <li><strong>IA en Medicina:</strong> algoritmos para diagnosticar enfermedades en imágenes radiológicas con precisión.</li>
+                    </ul>
+                </div>
+                <div class="ambito-box">
+                    <h3 class="act1-h3">El Ámbito Escolar</h3>
+                    <ul class="original-ul">
+                        <li><strong>Democratización:</strong> Plataformas educativas han roto las barreras geográficas.</li>
+                        <li><strong>Personalización:</strong> Software educativo detecta dónde falla el estudiante y refuerza ese contenido.</li>
+                        <li><strong>Multimedia:</strong> simuladores interactivos, realidad aumentada y videos inmersivos.</li>
+                    </ul>
+                </div>
+                <div class="ambito-box">
+                    <h3 class="act1-h3">El Ámbito Comercial</h3>
+                    <ul class="original-ul">
+                        <li><strong>E-commerce:</strong> transacciones 24/7 permitiendo a las pequeñas empresas alcanzar mercados globales.</li>
+                        <li><strong>Marketing de Precisión:</strong> análisis de datos para identificar gustos exactos y ofrecer el producto necesario.</li>
+                        <li><strong>Pagos Digitales:</strong> auge de criptomonedas y billeteras digitales instantáneas.</li>
+                    </ul>
+                </div>
+                <div class="ambito-box">
+                    <h3 class="act1-h3">El Ámbito Laboral y Profesional</h3>
+                    <ul class="original-ul">
+                        <li><strong>Teletrabajo:</strong> herramientas de gestión (Trello, Slack, Teams) permiten colaboración global.</li>
+                        <li><strong>Automatización:</strong> software avanzado ha eliminado las tareas manuales y repetitivas.</li>
+                        <li><strong>Gig Economy y Networking:</strong> nuevas formas de empleo a través de plataformas digitales (entrega, freelance).</li>
+                    </ul>
+                </div>
+                <div class="ambito-box">
+                    <h3 class="act1-h3">Relaciones Sociales y Entretenimiento</h3>
+                    <ul class="original-ul">
+                        <li><strong>Ubicuidad:</strong> videollamadas en tiempo real mitigan la sensación de aislamiento.</li>
+                        <li><strong>Streaming:</strong> plataformas como Netflix, YouTube o Spotify con algoritmos de recomendación.</li>
+                        <li><strong>Interactividad:</strong> industria del gaming masiva y competitiva (eSports).</li>
+                    </ul>
+                </div>
+            </section>
+            <section class="original-section">
+                <h2 class="act1-h2">3. Legislación Informática en México</h2>
+                <p>Tópicos que ameritan regulación especial:</p>
+                <ul class="original-ul">
+                    <li><strong>Protección de Datos:</strong> consentimientos para uso y sanciones por incumplimiento.</li>
+                    <li><strong>Ciberseguridad:</strong> Agencia Nacional de Ciberseguridad.</li>
+                    <li><strong>Comercio Electrónico:</strong> seguridad de la transacción en línea.</li>
+                    <li><strong>Propiedad Intelectual:</strong> derechos de autor cruciales en la era digital.</li>
+                    <li><strong>Firma Electrónica:</strong> eficiencia y seguridad en trámites.</li>
+                    <li><strong>IA y Datos:</strong> privacidad de los ciudadanos.</li>
+                </ul>
+            </section>
+            <section class="original-section">
+                <h2 class="act1-h2">4. Conceptos Clave</h2>
+                <p><strong>Tipicidad:</strong> exigencia de que un acto debe estar claramente descrito en la ley como delito para ser sancionado.</p>
+                <p><strong>Marco Jurídico:</strong> Derecho regulando conductas en el ciberespacio. Norma, Ley, CNDH. Derecho Informático (normas regulando efectos informáticos) vs Informática Jurídica (tecnología facilitando labor del Derecho). Marco Normativo (conjunto de leyes que regulan el uso). Autenticación y Acceso de usuarios. Ramas: Civil (contratos), Penal (castigos). Delitos Comunes: Phishing, Ransomware, Hackeo, Grooming, Fraude electrónico, Sextorsión.</p>
+            </section>
+            <section class="original-section">
+                <h2 class="act1-h2">5. Delitos Informáticos Principales</h2>
+                <img src="https://images.unsplash.com/photo-1510511459019-5dda7724fd87?q=80&w=1000" alt="Ciberdelitos" class="original-img">
+                <div class="grid-delitos">
+                    <div class="card-delito"><strong>Fraude:</strong> Manipulación de datos para beneficio ilícito.</div>
+                    <div class="card-delito"><strong>Sniffer:</strong> Captura y análisis de tráfico de datos en red.</div>
+                    <div class="card-delito"><strong>Intervención:</strong> Interceptar o desviar correos sin permiso.</div>
+                    <div class="card-delito"><strong>Hackeo:</strong> Entrar a sistemas privados sin permiso.</div>
+                    <div class="card-delito"><strong>Destrucción:</strong> Hacer la información irrecuperable.</div>
+                    <div class="card-delito"><strong>Copia Ilegal:</strong> Reproducción o distribución sin copyright.</div>
+                    <div class="card-delito"><strong>Mal uso datos:</strong> Duplicar o distribuir software/bases sin permiso.</div>
+                </div>
+            </section>
+            <section class="original-section">
+                <h2 class="act1-h2">6. Tabla Comparativa TIC (2016 vs 2026)</h2>
+                <table class="original-table">
+                    <thead><tr><th>TIC'S</th><th>AÑO 2026</th><th>AÑO 2016</th><th>PELIGRO</th></tr></thead>
+                    <tbody>
+                        <tr><td>REDES SOCIALES</td><td>Algoritmos predictivos y contenido masivo.</td><td>Auge de Facebook y Snapchat.</td><td>Ciberacoso y adicción dopaminérgica.</td></tr>
+                        <tr><td>CORREO ELECTRÓNICO</td><td>IA para redacción y gestión de hilos complejos.</td><td>Uso laboral y spam de publicidad simple.</td><td>Phishing avanzado con IA.</td></tr>
+                        <tr><td>DISPOSITIVOS MÓVILES</td><td>Plegables y conectividad Satelital/6G.</td><td>Smartphones con cámaras duales y 4G.</td><td>Geolocalización invasiva y rastreo biométrico.</td></tr>
+                        <tr><td>COMPUTADORAS PERSONALES</td><td>Computación cuántica en la nube e IA local.</td><td>Laptops delgadas; almacenamiento SSD.</td><td>Ransomware dirigido a archivos críticos.</td></tr>
+                        <tr><td>ALMACENAMIENTO</td><td>Bordes de red (Edge Computing).</td><td>Nube (Cloud) como respaldo.</td><td>Exfiltración de datos.</td></tr>
+                        <tr><td>IMPRESORAS</td><td>Impresión 4D y conexión a redes críticas.</td><td>Multifuncionales con WiFi básico; 3D.</td><td>Ciber-sabotaje (incendios) y robo de memoria.</td></tr>
+                        <tr><td>FORMATOS DIGITALES</td><td>Deepfakes y metadatos biométricos.</td><td>PDF, JPG y MP3 estáticos.</td><td>Suplantación de identidad y extorsión.</td></tr>
+                        <tr><td>INSCRIPCIONES EN LÍNEA</td><td>IA con análisis psicométrico y facial.</td><td>Formularios web simples y CAPTCHA.</td><td>Discriminación algorítmica y robo de datos.</td></tr>
+                        <tr><td>MENSAJES SMS</td><td>Mensajería interoperable y satelital.</td><td>WhatsApp con cifrado básico.</td><td>Ingeniería social mediante bots.</td></tr>
+                        <tr><td>SIMULADORES DE EXAMEN</td><td>Realidad Virtual con monitoreo de estrés.</td><td>Tests de opción múltiple fijos.</td><td>Vulneración de privacidad mental.</td></tr>
+                        <tr><td>EDUCACIÓN EN LÍNEA</td><td>Aulas en el Metaverso y tutorías por IA.</td><td>Cursos MOOC y plataformas de video.</td><td>Brecha de privacidad y aislamiento.</td></tr>
+                        <tr><td>PANTALLAS</td><td>OLED transparentes y holografía.</td><td>Smart TVs con apps limitadas.</td><td>Vigilancia comercial (análisis de reacciones).</td></tr>
+                        <tr><td>CONSOLAS</td><td>VR inmersiva y Cloud Gaming.</td><td>Consolas físicas y multijugador online.</td><td>Grooming y microtransacciones depredadoras.</td></tr>
+                        <tr><td>CRIPTOMONEDAS</td><td>Ecosistemas DeFi complejos.</td><td>Bitcoin como activo especulativo de nicho.</td><td>Estafas piramidales y hackeo de carteras.</td></tr>
+                        <tr><td>COMERCIO ELECTRÓNICO</td><td>Compras por AR y drones de entrega.</td><td>Catálogo web y pagos con tarjeta.</td><td>Fraude contactless y pasarelas falsas.</td></tr>
+                    </tbody>
+                </table>
+            </section>
+            <button onclick="navTo('ae111')" class="btn-volver"><span>←</span> Volver al menú</button>
+        </div>
+    </div>
+
+    <div id="ae121" class="page-section"><div class="content-container"><header class="original-header"><h1>AE_121</h1></header><section class="original-section"><p>Contenido en construcción para AE_121...</p></section></div></div>
+    <div id="ae211" class="page-section"><div class="content-container"><header class="original-header"><h1>AE_211</h1></header><section class="original-section"><p>Contenido en construcción para AE_211...</p></section></div></div>
+    <div id="ae221" class="page-section"><div class="content-container"><header class="original-header"><h1>AE_221</h1></header><section class="original-section"><p>Contenido en construcción para AE_221...</p></section></div></div>
+
+    <div id="integrantes" class="page-section">
+        <div class="content-container" style="text-align: center;">
+            <header class="original-header" style="background-color: var(--primary);">
+                <h1>Integrantes del Equipo</h1>
+            </header>
+            <ul style="padding: 0; margin-top: 20px;">
+                <li class="integrante-item">1. Rigo Adrián Dzib Pat</li>
+                <li class="integrante-item">2. Sandra Sarai Pat Itza</li>
+                <li class="integrante-item">3. Neivy Grisel Poot Cahum</li>
+                <li class="integrante-item">4. Estrella Abigail Un Couoh</li>
+                <li class="integrante-item">5. Zeidy Jhoselin Cano Canche</li>
+                <li class="integrante-item">6. María Guadalupe Xiu Uitzil</li>
+            </ul>
+        </div>
+    </div>
+
+    <footer>
+        <p>Documento Integrado - Derecho Informático 2026 - Info-607</p>
+    </footer>
+
+    <script>
+        function navTo(id) {
+            // 1. Ocultar todas las secciones
+            document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+            // 2. Mostrar la sección destino
+            document.getElementById(id).classList.add('active');
+            
+            // 3. Actualizar estado 'active' en la nav global
+            document.querySelectorAll('#main-nav a').forEach(a => a.classList.remove('active'));
+            // Si el destino es AE111 o cualquiera de sus 4 contenidos, activar nav-ae111
+            if(['ae111','ca','cb','cc','act1'].includes(id)) {
+                document.getElementById('nav-ae111').classList.add('active');
+            } else {
+                // Buscar el link exacto que corresponde a las otras pestañas
+                document.querySelectorAll('#main-nav a').forEach(a => {
+                    if(a.getAttribute('onclick') && a.getAttribute('onclick').includes(id)) {
+                        a.classList.add('active');
+                    }
+                });
+            }
+            // 4. Scroll al inicio de la página
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
